@@ -46,34 +46,24 @@ Any _.properties_ file you want to use must have the following lines (order is n
 
 * **mutation.advanced.allowClassMutations= [BOOLEAN]** : some mutation operators can be applied both inside methods and the class declaration. This optional argument allows to define if those operators will be applied on both methods and class declaration or just methods.
 
+* **mutation.advanced.allowNumericLiteralVariations= [BOOLEAN]** : when set to _true_ it will make _PRVO_ operators to replace numerical literals with variations between the type _short_, _long_, _double_, _float_, and _int_. For example can mutate _1 / 2_ to _1.0f / 2_.
+
+* **mutation.advanced.disablePrimitiveToObjectAssignments= [BOOLEAN]** : optional argument that enable/disable mutations of the form _a = b_ where _a_ is of type Object and _b_ is a primitive type expression. Default value is _false_. This argument affects _PRVO_ operators.
+
+* **mutation.advanced.wrapPrimitiveToObjectAssignments= [BOOLEAN]** : optional argument that, when set to _true_ wrap mutations of the form a = b to a = new T(b), where a is of type Object and b is a primitive type expression. This argument affects _PRVO_ operators.
+
+* **mutation.advanced.applyRefinedPRVOInMethodCallStatements= [BOOLEAN]** : optional argument that, when set to _true_, apply refined versions of PRVO to arguments in statements containing only a method call. For example a statement _addNewNode(node, idx);_ will not be affected unless this argument is set to _true_. Default value is _false_. 
+
 * **mutation.basic.mutationScore= [BOOLEAN]** : this defines if mutation score will be calculated after generating mutants.
+
+* **mutation.advanced.quickDeath= [BOOLEAN]** : when set to _true_, this argument will make that while running mutation score, if a test fails with a given mutant, then all other tests will not be executed with that mutant. The default value is _false_.
 
 * **mutation.basic.tests= <QUALIFIED CLASS NAMES>** : the test classes you want to run, using fully qualified names like _a.b.C_ and separated by a space when you want to run more than one _JUnit_ test class.
 
-* **mutation.advanced.allowedPackagesToReload=[PACKAGES]** : this is an optional argument that is used to improve the performance, since only one VM is used, mutated classes must be reloaded during runtime. But to properly link the reloaded mutated class, all related classes must also be reloaded. This argument tells the reloader to only reload classes inside the given packages. (**_The following needs an update_**)_For example, in the given example, all classes involved are inside the _examples.foo_, if you wanted to add a _examples.foo2_ package with another example, the reloader will reload all classes inside the _test/_ folder each time tests are ran. To avoid this, you could put _examples.foo2_ in this argument and the reloader would only reload the classes in that package._
+* **mutation.advanced.allowedPackagesToReload=[PACKAGES]** : this is an optional argument that is used to improve the performance, since only one VM is used, mutated classes must be reloaded during runtime. But to properly link the reloaded mutated class, all related classes must also be reloaded. This argument tells the reloader to only reload classes inside the given packages. For example, in the given example, all classes involved are inside the _utils_ and _mutationScore_, if you wanted to add a _myPackage.foo_ package with another example, the reloader will reload all classes inside the _test/_ folder each time tests are ran. To avoid this, you could put ** _utils_ _mutationScore_** in this argument and the reloader would only reload the classes in that package. The default value is to allow all packages by not defining any value.
 
-* **mutation.advanced.fullVerbose= [BOOLEAN]** : this is an optional argument that is used to define how much verbosity _muJava++_ will use.
+* **mutation.advanced.fullVerbose= [BOOLEAN]** : this is an optional argument that is used to define how much verbosity _muJava++_ will use. The default value is _false_.
 
-* **mutation.advanced.generations= [POSITIVE NUMBER]** : this is an optional argument that is used to define how many generations _muJava++_ will generate. If mutation score is enabled then it will be calculated using the last generation. The default value is 1.
+* **mutation.advanced.generations= [POSITIVE NUMBER]** : this is an optional argument that is used to define how many generations _muJava++_ will generate. If mutation score is enabled then it will be calculated using the last generation. The default value is _1_.
 
-* **mutation.basic.showSurvivingMutants= [BOOLEAN]** : this is an optional argument that defines if (when set to true) surviving mutants, those who compile and pass all tests, will be listed at the end of the mutation score process. The default value is false.
-
-======
-
-//packages that will be marked to reload (separared by spaces, empty if all are allowed)
-mutation.advanced.allowedPackagesToReload= arithmetic
-
-//allows PRVO to use numeric literal variations
-mutation.advanced.allowNumericLiteralVariations= true
-
-//stop at the first failing test for each mutant
-mutation.advanced.quickDeath= true
-
-//enable mutations of the form a = b where a is of type Object and b is a primitive type expression
-mutation.advanced.disablePrimitiveToObjectAssignments= false
-
-//wrap mutations of the form a = b to a = new T(b), where a is of type Object and b is a primitive type expression
-mutation.advanced.wrapPrimitiveToObjectAssignments= false
-
-//apply refined versions of PRVO to arguments in statements containing only a method call
-mutation.advanced.applyRefinedPRVOInMethodCallStatements= true
+* **mutation.basic.showSurvivingMutants= [BOOLEAN]** : this is an optional argument that defines if (when set to true) surviving mutants, those who compile and pass all tests, will be listed at the end of the mutation score process. The default value is _false_.
