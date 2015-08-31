@@ -20,8 +20,6 @@ _java -cp <**MUJAVA++**>:<**LIB**>:<**CASE**>:<**TESTS**> mujava.app.Console [**
 
 Any _.properties_ file you want to use must have the following lines (order is not important)
 
-(**UNDER CONSTRUCTION**)
-
 * **path.original.source= <PATH>** : the path to the source files of the program you want to use to generate mutants, for example _src/_
 
 * **path.original.bin= <PATH>** : the path to the class files of the program you want to use to generate mutants, for example _bin/_
