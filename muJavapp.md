@@ -10,10 +10,10 @@ In the [releases](https://github.com/saiema/MuJava/releases) section you can fin
 
 To run _muJava++_ you must execute it using the following command:
 
-_java -cp <**MUJAVA++**>:<**LIB**>:<**CASE**>:<**TESTS**> mujava.app.Console [**PROPERTIES PATH**]_ where 
+_java -cp <**MUJAVA++**>:<**LIBS**>:<**CASE**>:<**TESTS**> mujava.app.Console [**PROPERTIES PATH**]_ where 
 
 * **MUJAVA++** is the path to _muJava++_'s jar.
-* **LIB** is the path to the lib folder.
+* **LIBS** paths for each _.jar_ inside the lib folder.
 * **CASE** is the path to where the classes of the program you want to use to generate mutants are. 
 * **TESTS** is the path to where the classes of the _JUnit_ tests you want to use are. 
 * **PROPERTIES PATH** is the path to a _.properties_ you want to use.
