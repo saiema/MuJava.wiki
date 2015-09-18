@@ -2,7 +2,20 @@
 
 ##What is _muJava++_?
 
-**(IN CONSTRUCTION)**
+_muJava++_ is an extension of [muJava](https://github.com/tradi/MuJava) which is a Mutation Testing Tool for Java. This tools mutates at code level and the main improvements over the original _muJava_ are the following:
+
+* Mutations can be obtained without writing mutants.
+* Mutations are generated as a tuple (**OPERATOR**, **ORIGINAL NODE**, **MUTATED NODE**).
+* Mutation generation can be bounded to specific code lines.
+* Several generations of mutants can be generated.
+* Mutation merging, this allows to merge several mutations in a same file.
+* PRV operator redesigned and renamed to PRVO, PRVO family of operators allows the following:
+  * Given an expression _exp_ which is not a literal value (e.g.: m(), a, node, node.next, node.next.value) PRVO will generate expressions _exp'_ of size _|exp|-1_ (e.g.: node.next, node.value, node.previous, node) if _exp_ is an expression of size > 1. PRVO will generate expressions _exp''_ of size _|exp|+1_ (e.g.: m().x, b.a, node.next.next, node.previous.next.value). Will generate expressions _exp'''_ of size 1 (e.g.: node, previous, header) if _exp_ is an expression of size > 1. And finally PRVO will generate expressions keeping the same size but changing only one element in the original expression, for example changing node.next.value to node.previous.value.
+  * Given a literal value PRVO will replace that literal with others or with expressions of size 1.
+  * PRVO is a family of three main operators, PRVOU (affects returns, variable declarations, expressions inside if, while and for statements), PRVOR (affects right hand side of assignments), and PRVOL (affects left hand side of assignments).
+  * PRVO operators offers basic version with dumb mutations generation offering no type checking and without reachability checks. SMART version (e.g.: PRVOU_SMART) offers type checking and only uses variables that are reachable from the expression being mutated. REFINED version (e.g.: PRVOU_REFINED) offers the same as SMART versions but they also explore expressions to find mutation targets, for example in an if statement PRVOU_SMART will explore the expression inside the if.
+* Some bugs from _muJava_ and _[OJ-with-Java-1.6](https://github.com/tradi/OJ-with-Java-1.6)_ have been fixed.
+ 
 
 ##Mutation operators
 
