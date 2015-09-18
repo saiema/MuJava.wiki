@@ -27,6 +27,4 @@ _java -cp <**MUJAVA++**>:<**LIBS**>:<**CASE**>:<**TESTS**> mujava.app.Main [**AR
 
 Calling _mujava.app.Main_ with no argument is equivalent as calling with _mujava.app.Main \-p default.properties_
 
-##Properties files
-
-**(IN CONSTRUCTION)**
+##[Properties files](https://github.com/saiema/MuJava/wiki/Properties-files)
