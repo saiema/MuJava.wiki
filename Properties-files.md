@@ -4,19 +4,19 @@ _muJava++_ works with _.properties_ files that contains all arguments to be used
 
 ##Supported properties
 
-* **path.original.source= <PATH>** : the path to the source files of the program you want to use to generate mutants, for example _src/_
+* **path.original.source= [PATH]** : the path to the source files of the program you want to use to generate mutants, for example _src/_
 
-* **path.original.bin= <PATH>** : the path to the class files of the program you want to use to generate mutants, for example _bin/_
+* **path.original.bin= [PATH]** : the path to the class files of the program you want to use to generate mutants, for example _bin/_
 
-* **path.tests.bin= <PATH>** : the path to the class files of the _JUnit_ tests you want to use, for example _bin/_
+* **path.tests.bin= [PATH]** : the path to the class files of the _JUnit_ tests you want to use, for example _bin/_
 
-* **path.mutants= <PATH>** : the path where the mutants will be saved, for example _mutants/_
+* **path.mutants= [PATH]** : the path where the mutants will be saved, for example _mutants/_
 
-* **mutation.basic.class= <QUALIFIED CLASS NAME>** : this defines the class to be mutated. Only one class can be defined.
+* **mutation.basic.class= [QUALIFIED CLASS NAME]** : this defines the class to be mutated. Only one class can be defined.
 
-* **mutation.basic.methods= <METHOD( METHOD)\*>** : this defines the method/s that _muJava++_ will mutate.
+* **mutation.basic.methods= [METHOD( METHOD)\*]** : this defines the method/s that _muJava++_ will mutate.
 
-* **mutation.basic.operators= <OPERATOR( OPERATOR)\*>** : this defines the mutation operators used by _muJava++_. To see which operators are supported and what each one do, you can call _mujava.app.Console_ with _**--args -h**_. Other option is to look at [this file](https://github.com/saiema/MuJava/blob/master/src/mujava/app/mutantsInfo.xml).
+* **mutation.basic.operators= [OPERATOR( OPERATOR)\*]** : this defines the mutation operators used by _muJava++_. To see which operators are supported and what each one do, you can call _mujava.app.Console_ with _**--args -h**_. Other option is to look at [this file](https://github.com/saiema/MuJava/blob/master/src/mujava/app/mutantsInfo.xml).
 
 * **mutation.advanced.bannedMethods= [METHOD( METHOD)\*]** : optional argument to define which methods _PRVO_ mutation operators will not use. For example, when mutation an expression _**a.b.c**_ and _**b**_ can be changed with method _**m**_, this mutation will not be generated if _**m**_ was declared in this argument.
 
