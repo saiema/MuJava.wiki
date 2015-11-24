@@ -32,7 +32,7 @@ _muJava++_ works with _.properties_ files that contains all arguments to be used
 
 * **mutation.advanced.quickDeath= [BOOLEAN]** : when set to _true_, this argument will make that while running mutation score, if a test fails with a given mutant, then all other tests will not be executed with that mutant. The default value is _false_.
 
-* **mutation.basic.tests= <QUALIFIED CLASS NAMES>** : the test classes you want to run, using fully qualified names like _a.b.C_ and separated by a space when you want to run more than one _JUnit_ test class.
+* **mutation.basic.tests= [QUALIFIED CLASS NAMES]** : the test classes you want to run, using fully qualified names like _a.b.C_ and separated by a space when you want to run more than one _JUnit_ test class.
 
 * **mutation.advanced.allowedPackagesToReload=[PACKAGES]** : this is an optional argument that is used to improve the performance, since only one VM is used, mutated classes must be reloaded during runtime. But to properly link the reloaded mutated class, all related classes must also be reloaded. This argument tells the reloader to only reload classes inside the given packages. For example, in the given example, all classes involved are inside the _utils_ and _mutationScore_, if you wanted to add a _myPackage.foo_ package with another example, the reloader will reload all classes inside the _test/_ folder each time tests are ran. To avoid this, you could put ** _utils_ _mutationScore_** in this argument and the reloader would only reload the classes in that package. The default value is to allow all packages by not defining any value.
 
