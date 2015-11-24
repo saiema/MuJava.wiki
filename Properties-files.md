@@ -42,6 +42,10 @@ _muJava++_ works with _.properties_ files that contains all arguments to be used
 
 * **mutation.basic.showSurvivingMutants= [BOOLEAN]** : this is an optional argument that defines if (when set to true) surviving mutants, those who compile and pass all tests, will be listed at the end of the mutation score process. The default value is _false_.
 
+* **mutation.advanced.ReloaderCleanLimit= [POSITIVE NUMBER]** : this option allows to define how many Reloader instances will be created before doing a cleanup, with a value of 50 there will be a max of 50 instances before executing a cleaning process that will free up most of those instances. Default value is 150. This option is only useful when running mutation score.
+
+* **mutation.advanced.toughness= [BOOLEAN]** : Enable/disable toughness analysis. This analysis is done for each mutant by the formula `1 - (failing tests / total tests)` and an average toughness calculated by the sum of each mutant toughness value divided the total of mutants. Notice that if toughness analysis is enabled then quick death is disabled. This options is disabled by default.
+
 * **mutation.advanced.prvo.enableSameLenght= [BOOLEAN]** : Enable/disable mutations that changes one element of an expression without affecting it's length
 
 * **mutation.advanced.prvo.enableIncreaseLenght= [BOOLEAN]** : Enable/disable mutations that changes an expression by adding a new element
@@ -75,6 +79,14 @@ _muJava++_ works with _.properties_ files that contains all arguments to be used
 * **mutation.advanced.prvo.enableOneLiteral= [BOOLEAN]** : Enable/disable the use of the literal _1_ in the generated mutations
 
 * **mutation.advanced.prvo.enableStringLiterals= [BOOLEAN]** : Enable/disable the use of the string literals (collected from the method to mutate code) in the generated mutations
+
+* **mutation.advanced.prvo.allowNumericLiteralVariations= [BOOLEAN]** : Enable/disable number literals variations when generating mutants. A number literal variation is when given a number literal _K_ add all it's variations within primitive types (integer, float, double, long), this option is disabled by default.
+
+* **mutation.advanced.prvo.disablePrimitiveToObjectAssignments= [BOOLEAN]** : Enable/disable mutants of the form `Object var = primitive type expression`, this option is enabled by default.
+
+* **mutation.advanced.prvo.wrapPrimitiveToObjectAssignments= [BOOLEAN]** : Enable/disable wrapping of mutants of the form `Object var = primitive type expression`, wrapping will generate `new T(primitive type expression)` where `T`` is a wrapper type for the primitive type of the original expression, this option is disabled by default.
+
+* **mutation.advanced.prvo.applyRefinedPRVOInMethodCallStatements= [BOOLEAN]** : Enable/disable refinement in statements that only contains a method call, this option is disabled by default.
 
 * **mutation.advanced.ror.replaceWithTrue=[BOOLEAN]** : Enable/disable the replacement of boolean expressions with _true_
 
