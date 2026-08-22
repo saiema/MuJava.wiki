@@ -1,6 +1,6 @@
-#muJava++ : An extension of [muJava](https://github.com/tradi/MuJava), A Mutation Testing Tool for Java
+# muJava++ : An extension of [muJava](https://github.com/tradi/MuJava), A Mutation Testing Tool for Java
 
-##What is _muJava++_?
+## What is _muJava++_?
 
 _muJava++_ is an extension of [muJava](https://github.com/tradi/MuJava) which is a Mutation Testing Tool for Java. This tools mutates at code level and the main improvements over the original _muJava_ are the following:
 
@@ -17,11 +17,11 @@ _muJava++_ is an extension of [muJava](https://github.com/tradi/MuJava) which is
 * Some bugs from _muJava_ and _[OJ-with-Java-1.6](https://github.com/tradi/OJ-with-Java-1.6)_ have been fixed.
  
 
-##Mutation operators
+## Mutation operators
 
 **(IN CONSTRUCTION)**
 
-##How to use it
+## How to use it
 
 In the [releases](https://github.com/saiema/MuJava/releases) section you can find the last release of _muJava++_. There will be three files, _mujava.jar_, _lib.zip_, and _default.properties.rar_. _muJava++_ works by taking all arguments from a _.properties_ file (you can call _muJava++_ with a path to such file or, if you don't, it will search for a _default.properties_ on its calling directory.
 
@@ -40,4 +40,4 @@ _java -cp <**MUJAVA++**>:<**LIBS**>:<**CASE**>:<**TESTS**> mujava.app.Main [**AR
 
 Calling _mujava.app.Main_ with no argument is equivalent as calling with _mujava.app.Main \-p default.properties_
 
-##[Properties files](https://github.com/saiema/MuJava/wiki/Properties-files)
+## [Properties files](https://github.com/saiema/MuJava/wiki/Properties-files)
